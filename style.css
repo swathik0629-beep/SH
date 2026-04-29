@@ -1,0 +1,104 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    font-size: 3rem;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.journey {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    animation: glow 2s infinite alternate;
+}
+
+/* Button */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: #ff004c;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #ff3366;
+    box-shadow: 0 0 20px #ff3366;
+}
+
+/* Message page */
+.message {
+    width: 70%;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+/* Typing cursor */
+#typing::after {
+    content: "|";
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Floating hearts */
+.hearts::before {
+    content: "❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: floatHearts 10s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(100%); }
+    100% { transform: translateY(-100%); }
+}
+
+/* Explosion hearts */
+.explosion-heart {
+    position: absolute;
+    font-size: 20px;
+    animation: explode 1s forwards;
+    pointer-events: none;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Effects */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px red; }
+    to { text-shadow: 0 0 20px pink; }
+}
